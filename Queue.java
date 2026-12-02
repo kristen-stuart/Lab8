@@ -30,7 +30,7 @@ public class Queue<E> implements QueueInterface<E>
     }
 
     public void enqueue(E element){
-        Node<E> node = new Node<E>(element, head);
+        Node<E> node = new Node<E>(element, null);
 
         if(head == null){
             head = node;
@@ -85,5 +85,23 @@ public class Queue<E> implements QueueInterface<E>
         }
 
         return retVal;
+    }
+    
+    public String toString(){
+        StringBuffer s = new StringBuffer();
+        if(head == null){
+            s.append("");
+        } else {
+            Node<E> finger = head;
+            
+            while(finger.next != null){
+                s.append(finger.value);
+                s.append(" ");
+                finger = finger.next;
+            }
+            s.append(finger.value);
+        }
+        
+        return s.toString();
     }
 }
