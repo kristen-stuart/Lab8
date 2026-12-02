@@ -62,4 +62,20 @@ public class Stack<E> implements StackInterface<E>
     public void clear(){
         head = null;
     }
+    
+    public int search(Object obj){
+        int position = -1;
+        if(head == null){
+            throw new NullPointerException("The stack is empty.");
+        } else {
+            Node<E> finger = head;
+            position = 1;
+            while(finger != null && finger.value != obj){
+                position++;
+                finger = finger.next;
+            }
+        }
+        
+        return position;
+    }
 }
