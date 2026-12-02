@@ -1,8 +1,8 @@
 /**
  * Implements a generic stack.  
  * 
- * @author (names)
- * @version (date)
+ * @author Kristen Stuart
+ * @version Fall 2026
  */
 public class Stack<E> implements StackInterface<E>
 {
@@ -26,4 +26,36 @@ public class Stack<E> implements StackInterface<E>
     }
 
     //add the required methods here
+    public void push(E element){
+        head = new Node<E>(element, head);
+    }
+    
+    public E pop(){
+        E retVal;
+        if(head == null){
+            throw new NullPointerException("The stack is empty.");
+        } else {
+            retVal = head.value;
+            head = null;
+        }
+        return retVal;
+    }
+    
+    public E peek(){
+        E retVal;
+        if(head == null){
+            throw new NullPointerException("The stack is empty.");
+        } else {
+            retVal = head.value;
+        }
+        return retVal;
+    }
+    
+    public boolean isEmpty(){
+        return false;
+    }
+    
+    public void clear(){
+        
+    }
 }
