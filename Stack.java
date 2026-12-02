@@ -33,7 +33,7 @@ public class Stack<E> implements StackInterface<E>
     public E pop(){
         E retVal;
         if(head == null){
-            throw new NullPointerException("The stack is empty.");
+            retVal = null;
         } else {
             retVal = head.value;
             head = null;
@@ -44,7 +44,7 @@ public class Stack<E> implements StackInterface<E>
     public E peek(){
         E retVal;
         if(head == null){
-            throw new NullPointerException("The stack is empty.");
+            retVal = null;
         } else {
             retVal = head.value;
         }
@@ -64,18 +64,40 @@ public class Stack<E> implements StackInterface<E>
     }
     
     public int search(Object obj){
-        int position = -1;
+        int position;
         if(head == null){
-            throw new NullPointerException("The stack is empty.");
+            position = -1;
         } else {
             Node<E> finger = head;
             position = 1;
-            while(finger != null && finger.value != obj){
+            while(finger != null && !finger.value.equals(obj)){
                 position++;
                 finger = finger.next;
+            }
+            
+            if(finger == null){
+                position = -1;
             }
         }
         
         return position;
+    }
+    
+    public String toString(){
+        StringBuffer s = new StringBuffer();
+        if(head == null){
+            s.append("");
+        } else {
+            Node<E> finger = head;
+            
+            while(finger.next != null){
+                s.append(finger.value);
+                s.append(" ");
+                finger = finger.next;
+            }
+            s.append(finger.value);
+        }
+        
+        return s.toString();
     }
 }
