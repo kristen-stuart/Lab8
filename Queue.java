@@ -28,10 +28,10 @@ public class Queue<E> implements QueueInterface<E>
         head = null;
         tail = null;
     }
-    
+
     public void enqueue(E element){
         Node<E> node = new Node<E>(element, head);
-        
+
         if(head == null){
             head = node;
             tail = node;
@@ -41,32 +41,49 @@ public class Queue<E> implements QueueInterface<E>
             tail = node;
         }
     }
-    
+
     public E getFront(){
-        return head.value;
+        E result;
+        if(head == null){
+            result = null;
+        } else {
+            result = head.value;
+        }
+        return result;
     }
-    
+
     public boolean isEmpty(){
         boolean empty = false;
-        
+
         if(head == null){
             empty = true;
         }
-        
+
         return empty;
     }
-    
+
     public void clear(){
         head = null;
         tail = null;
     }
-    
+
     public E dequeue(){
-        E retVal = head.value;
-        
-        head.next.previous = null;
-        head = head.next;
-        
+        E retVal;
+
+        if(head == null){
+            retVal = null;
+        } else {
+            retVal = head.value;
+
+            if(head.next == null){
+                tail = null;
+            } else {
+                head.next.previous = null;
+            }
+            
+            head = head.next;
+        }
+
         return retVal;
     }
 }
