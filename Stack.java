@@ -36,7 +36,7 @@ public class Stack<E> implements StackInterface<E>
             retVal = null;
         } else {
             retVal = head.value;
-            head = null;
+            head = head.next;
         }
         return retVal;
     }
