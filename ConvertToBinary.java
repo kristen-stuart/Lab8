@@ -32,7 +32,7 @@ public class ConvertToBinary
                 System.out.print("Press Enter to continue");
                 in.nextLine();
                 
-                System.out.print('\u000C');
+                System.out.print('\f');
             }
         }
     }
